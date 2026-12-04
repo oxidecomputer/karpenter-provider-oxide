@@ -7,7 +7,6 @@ import "strings"
 // +kubebuilder:validation:Pattern=`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`
 type IDSelector string
 
-// Matches reports whether candidate is the selected ID.
 func (id IDSelector) Matches(candidate string) bool {
 	return strings.EqualFold(string(id), candidate)
 }
@@ -21,7 +20,6 @@ func (n WildcardSelector) IsPattern() bool {
 	return strings.Contains(string(n), "*")
 }
 
-// Matches reports whether candidate satisfies the name.
 func (n WildcardSelector) Matches(candidate string) bool {
 	pattern := string(n)
 	if !n.IsPattern() {
@@ -53,7 +51,6 @@ type VersionSelector string
 
 const versionSeparators = ".-_ \t"
 
-// Matches reports whether candidate satisfies the version.
 func (v VersionSelector) Matches(candidate string) bool {
 	pattern := string(v)
 	if !strings.Contains(pattern, "*") {

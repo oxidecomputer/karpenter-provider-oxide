@@ -62,7 +62,6 @@ func Node(t *testing.T, env Env, node *corev1.Node, instanceID, diskPrefix strin
 	return h
 }
 
-// Name is the node's name.
 func (h *Host) Name() string { return h.node.Name }
 
 // KubeletConfiguration is the subset of the kubelet's live configuration the suite asserts on.

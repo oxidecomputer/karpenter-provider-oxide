@@ -71,7 +71,6 @@ type Request struct {
 	Storage uint64
 }
 
-// Admits checks a request against quota.
 func (q Quota) Admits(request Request) (bool, Resource) {
 	for _, check := range []struct {
 		resource Resource
@@ -88,7 +87,6 @@ func (q Quota) Admits(request Request) (bool, Resource) {
 	return true, ""
 }
 
-// Explain describes a quota refusal.
 func (q Quota) Explain(request Request, resource Resource) string {
 	var wanted, capacity, provisioned int64
 	switch resource {
@@ -156,7 +154,6 @@ func NewProvider(ox *oxide.Client, minRefreshInterval time.Duration) *Provider {
 	}
 }
 
-// Quota returns the current snapshot.
 func (p *Provider) Quota() (Quota, error) {
 	p.mu.RLock()
 	defer p.mu.RUnlock()
@@ -177,7 +174,6 @@ func (p *Provider) Snapshot() Snapshot {
 	return reading
 }
 
-// Generation identifies the current quota.
 func (p *Provider) Generation() uint64 {
 	return p.generation.Load()
 }

@@ -87,7 +87,6 @@ func WithDiskProvider(disks *diskprovider.Provider) Option {
 	return func(p *Provider) { p.disks = disks }
 }
 
-// NewProvider builds an instance provider.
 func NewProvider(
 	ox *oxide.Client,
 	oxideProject string,

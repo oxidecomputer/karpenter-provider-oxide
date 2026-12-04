@@ -101,7 +101,6 @@ type InventoryProvider interface {
 	Capacity() capacity.Snapshot
 }
 
-// New builds an availability manager.
 func New(inventory InventoryProvider) *Manager {
 	return &Manager{
 		entries:    map[string]*Entry{},

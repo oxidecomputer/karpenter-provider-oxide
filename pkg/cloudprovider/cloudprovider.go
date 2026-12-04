@@ -111,7 +111,6 @@ func NewOxideCloudProvider(
 	}
 }
 
-// Name returns the CloudProvider implementation name.
 func (c *OxideCloudProvider) Name() string {
 	return "oxide"
 }
@@ -664,7 +663,6 @@ func InstanceIDFromProviderID(providerID string) (string, error) {
 	return instanceID, nil
 }
 
-// List retrieves all NodeClaims.
 func (c *OxideCloudProvider) List(ctx context.Context) ([]*karpcorev1.NodeClaim, error) {
 	instances, err := c.ox.InstanceListAllPages(
 		ctx,

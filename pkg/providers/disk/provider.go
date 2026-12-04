@@ -34,7 +34,6 @@ type Provider struct {
 	deleteAttemptTimeout time.Duration
 }
 
-// Option configures a Provider.
 type Option func(*Provider)
 
 // WithPollInterval replaces the default interval between state checks and delete attempts.
@@ -52,7 +51,6 @@ func WithDeleteAttemptTimeout(timeout time.Duration) Option {
 	return func(p *Provider) { p.deleteAttemptTimeout = timeout }
 }
 
-// NewProvider constructs an Oxide disk provider.
 func NewProvider(ox *oxide.Client, oxideProject string, opts ...Option) *Provider {
 	p := &Provider{
 		ox:                   ox,

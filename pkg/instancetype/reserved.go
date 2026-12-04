@@ -109,7 +109,6 @@ func (k Kubelet) Pods(ncpus int) int64 {
 	return pods
 }
 
-// ParseKubelet reads a nodeclass's kubelet configuration.
 func ParseKubelet(kc *v1alpha1.KubeletConfiguration) (Kubelet, error) {
 	if kc == nil {
 		return Kubelet{}, nil

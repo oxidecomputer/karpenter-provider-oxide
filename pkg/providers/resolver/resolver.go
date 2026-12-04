@@ -65,7 +65,6 @@ func NewCache[T any](name string, ttl time.Duration) *Cache[T] {
 	return NewCacheWithClock[T](name, ttl, time.Now)
 }
 
-// NewCacheWithClock builds a cache with a custom clock.
 func NewCacheWithClock[T any](name string, ttl time.Duration, now func() time.Time) *Cache[T] {
 	return &Cache[T]{
 		name:    name,

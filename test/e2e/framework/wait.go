@@ -188,7 +188,6 @@ func (e *Env) EventuallyNoNodeClaims(ctx context.Context, g gomega.Gomega, pool 
 	}).WithContext(ctx).WithTimeout(e.DeleteTimeout).WithPolling(e.Poll).Should(gomega.Succeed())
 }
 
-// EventuallyNodeGone waits until the node object is deleted.
 func (e *Env) EventuallyNodeGone(ctx context.Context, g gomega.Gomega, name string) {
 	ctx, cancel := context.WithTimeout(ctx, e.DeleteTimeout)
 	defer cancel()

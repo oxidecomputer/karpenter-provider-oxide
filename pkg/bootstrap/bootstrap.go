@@ -91,7 +91,6 @@ type Bootstrappers struct {
 	detected string
 }
 
-// New builds a registry from the given implementations.
 func New(bootstrappers ...Bootstrapper) *Bootstrappers {
 	registry := &Bootstrappers{byKind: map[string]Bootstrapper{}, all: bootstrappers}
 	for _, b := range bootstrappers {

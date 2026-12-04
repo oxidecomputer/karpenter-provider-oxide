@@ -415,7 +415,6 @@ func ResetShapeGauges() {
 	FeasibleInstances.Reset()
 }
 
-// ResetSledGauges clears per-sled series.
 func ResetSledGauges() {
 	SledFreeCPUs.Reset()
 	SledFreeMemoryBytes.Reset()

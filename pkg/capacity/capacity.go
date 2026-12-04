@@ -54,7 +54,6 @@ type Snapshot struct {
 	generation uint64
 }
 
-// NewSnapshot builds a snapshot.
 func NewSnapshot(
 	sleds []Sled,
 	takenAt time.Time,
@@ -69,7 +68,6 @@ func NewSnapshot(
 	}
 }
 
-// Known reports whether the snapshot has been observed.
 func (s Snapshot) Known() bool {
 	return !s.takenAt.IsZero()
 }
@@ -84,12 +82,10 @@ func (s Snapshot) Generation() uint64 {
 	return s.generation
 }
 
-// TakenAt is when the reading was made.
 func (s Snapshot) TakenAt() time.Time {
 	return s.takenAt
 }
 
-// Sleds returns the snapshot's sleds.
 func (s Snapshot) Sleds() []Sled {
 	return s.sleds
 }

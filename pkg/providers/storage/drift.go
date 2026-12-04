@@ -10,7 +10,6 @@ import (
 // Drifter detects changes to a node's data-disk sources.
 type Drifter struct{}
 
-// NewDrifter returns the disk set source drifter.
 func NewDrifter() Drifter { return Drifter{} }
 
 // DriftReason reports whether the disks of any diskSet came from a source the nodeclass has since moved off.

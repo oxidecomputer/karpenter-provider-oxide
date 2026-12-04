@@ -79,10 +79,8 @@ func (c ShapeConfig) Validate() error {
 
 // QuotaProvider is the silo quota this provider constrains its offerings by.
 type QuotaProvider interface {
-	// Quota returns the current quota.
 	Quota() (utilization.Quota, error)
 	Snapshot() utilization.Snapshot
-	// Refresh re-reads the quota.
 	Refresh(ctx context.Context, force bool) (bool, error)
 }
 
@@ -326,12 +324,10 @@ func geometricValues(min, max int, incrementPercent float64) []int {
 	return values
 }
 
-// Quota returns the silo quota.
 func (i *Provider) Quota() (utilization.Quota, error) {
 	return i.quota()
 }
 
-// RefreshQuota re-reads the silo quota.
 func (i *Provider) RefreshQuota(ctx context.Context) {
 	if i.quotas == nil {
 		return

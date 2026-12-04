@@ -124,7 +124,6 @@ func Create(
 	return p, nil
 }
 
-// Delete removes the probe pod.
 func (p *Probe) Delete(ctx context.Context) error {
 	err := p.clientset.CoreV1().Pods(p.namespace).Delete(ctx, p.name, metav1.DeleteOptions{
 		GracePeriodSeconds: ptr.To[int64](0),
