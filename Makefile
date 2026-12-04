@@ -8,6 +8,7 @@ CONTROLLER_CHART_NAME ?= karpenter-provider-oxide
 CRD_CHART_NAME ?= karpenter-provider-oxide-crds
 CONTROLLER_CHART_DIR ?= charts/$(CONTROLLER_CHART_NAME)
 CRD_CHART_DIR ?= charts/$(CRD_CHART_NAME)
+KWOK_CHART_DIR ?= charts/karpenter-provider-oxide-kwok
 IMAGE_TAG ?= dev
 IMG ?= $(IMAGE_REPO):$(IMAGE_TAG)
 KO_DOCKER_REPO ?= $(IMAGE_REPO)
@@ -55,6 +56,7 @@ generate: ## Generate deepcopy code and CRDs w/ controller-gen, vendor the karpe
 		output:crd:artifacts:config=pkg/apis/crds
 	cp $(KARPENTER_CORE_DIR)/pkg/apis/crds/* pkg/apis/crds
 	cp pkg/apis/crds/* $(CRD_CHART_DIR)/templates
+	$(call chart-schemas)
 	$(HELM_DOCS) --chart-search-root charts
 
 .PHONY: docs
@@ -66,7 +68,7 @@ docs-serve: ## Serve the single-page documentation preview.
 	hack/docs.sh serve
 
 .PHONY: verify
-verify: release-check lint-shell ## Run linters and vetting on codebase with no commit checks and no mutations.
+verify: release-check lint-shell lint-charts ## Run linters and vetting on codebase with no commit checks and no mutations.
 	"$(GOLANGCI_LINT)" config verify
 	$(GOLANGCI_LINT) run
 	go vet ./...
@@ -74,6 +76,13 @@ verify: release-check lint-shell ## Run linters and vetting on codebase with no 
 .PHONY: lint-shell
 lint-shell: shellcheck ## Run shellcheck over the checked-in shell scripts.
 	$(SHELLCHECK) --severity=style $(SHELL_SOURCES)
+
+.PHONY: lint-charts
+lint-charts: ## Lint the Helm charts and check their values schemas are current.
+	$(call chart-schemas,--check)
+	$(HELM) lint $(CONTROLLER_CHART_DIR) $(CRD_CHART_DIR) $(KWOK_CHART_DIR)
+	$(HELM) template karpenter $(CONTROLLER_CHART_DIR) $(filter-out --create-namespace,$(HELM_OPTS)) \
+		--set settings.inventory.enabled=true > /dev/null
 
 .PHONY: fix
 fix: golangci-lint ## Perform lint, fmt, and mod/sum file fixes
@@ -139,6 +148,15 @@ GO_LICENSES ?= $(GO_TOOL) go-licenses
 GOLANGCI_LINT ?= $(LOCALBIN)/golangci-lint-custom
 HELM ?= $(GO_TOOL) helm
 HELM_DOCS ?= $(GO_TOOL) helm-docs
+HELM_SCHEMA ?= $(GO_TOOL) helm-schema
+HELM_SCHEMA_ARGS ?= --append-newline --skip-auto-generation required,default,title
+
+define chart-schemas
+	$(HELM_SCHEMA) $(HELM_SCHEMA_ARGS) $(1) --chart-search-root $(CONTROLLER_CHART_DIR) --no-dependencies
+	$(HELM_SCHEMA) $(HELM_SCHEMA_ARGS) $(1) --chart-search-root $(CRD_CHART_DIR) --no-dependencies
+	$(HELM) dependency build --skip-refresh $(KWOK_CHART_DIR)
+	$(HELM_SCHEMA) $(HELM_SCHEMA_ARGS) $(1) --chart-search-root $(KWOK_CHART_DIR) --keep-existing-dep-schemas
+endef
 
 .PHONY: tools
 tools: kubectl shellcheck $(LOCALBIN) golangci-lint ## Install all required dev tools to the repo's local bin/
@@ -272,7 +290,7 @@ endef
 ##@ CI and Release
 
 .PHONY: ci-verify
-ci-verify: precommit ## Verify fmt, linters, mod/sum files, generated CRDs, chart docs, etc. and fail if any mutate.
+ci-verify: generate precommit ## Verify fmt, linters, mod/sum files, generated CRDs, chart docs, etc. and fail if any mutate.
 	@git diff --exit-code || { \
 		echo; \
 		echo "ERROR: working tree is dirty after 'make ci-verify'."; \

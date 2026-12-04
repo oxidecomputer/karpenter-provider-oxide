@@ -31,33 +31,109 @@ provider:
   topologySpreadConstraints: []
 
 bridge:
+  # @schema
+  # type: integer
+  # minimum: 1
+  # @schema
   replicas: 1
   image:
+    # @schema
+    # type: string
+    # minLength: 1
+    # @schema
     repository: ghcr.io/oxidecomputer/karpenter-provider-oxide-kwok
     tag: "" # Defaults to chart appVersion.
+    # @schema
+    # type: string
+    # pattern: ^$|^sha256:[a-f0-9]{64}$
+    # @schema
     digest: ""
+    # @schema
+    # type: string
+    # enum: [Always, IfNotPresent, Never]
+    # @schema
     pullPolicy: IfNotPresent
+  # @schema
+  # type: string
+  # pattern: ^[1-9][0-9]*(ms|s|m|h)$
+  # @schema
   pollInterval: 5s
+  # @schema
+  # type: string
+  # pattern: ^[1-9][0-9]*(ms|s|m|h)$
+  # @schema
   staleAfter: 1m
+  # @schema
+  # type: string
+  # pattern: ^[1-9][0-9]*(ms|s|m|h)$
+  # @schema
   apiTimeout: 60s
+  # @schema
+  # type: integer
+  # minimum: 1
+  # @schema
   concurrency: 2
+  # @schema
+  # type: array
+  # uniqueItems: true
+  # items:
+  #   type: string
+  #   pattern: ^.+:(NoSchedule|NoExecute|PreferNoSchedule)$
+  # @schema
   removeStartupTaints: [] # Exact key:effect strings. Permanent taints are never removed.
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # properties: {}
+  # @schema
   resources:
     requests: {cpu: 100m, memory: 128Mi}
     limits: {memory: 256Mi}
 
 kwok:
+  # @schema
+  # type: string
+  # minLength: 1
+  # @schema
   # Configuration and stages are pinned to this release and vendored in files/.
   image: registry.k8s.io/kwok/kwok:v0.8.0@sha256:6d25aa8fbdfe78845423160bf125b5513f9522e2770981f0945c2a250c2b26f0
+  # @schema
+  # type: string
+  # enum: [Always, IfNotPresent, Never]
+  # @schema
   imagePullPolicy: IfNotPresent
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # properties: {}
+  # @schema
   resources:
     requests: {cpu: 100m, memory: 128Mi}
     limits: {memory: 512Mi}
 
+# @schema
+# type: array
+# items:
+#   type: object
+# @schema
 imagePullSecrets: []
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
 podAnnotations: {}
+# @schema
+# type: object
+# additionalProperties: true
+# properties: {}
+# @schema
 nodeSelector:
   kubernetes.io/os: linux
+# @schema
+# type: array
+# items:
+#   type: object
+# @schema
 tolerations:
   - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
   - {key: CriticalAddonsOnly, operator: Exists}

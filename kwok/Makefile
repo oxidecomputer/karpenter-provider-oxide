@@ -32,6 +32,7 @@ preflight:
 fixtures:
 	./hack/fixtures.sh
 install:
+	$(HELM) dependency build --skip-refresh '$(ROOT)/charts/karpenter-provider-oxide-kwok'
 	./hack/install.sh
 local-images:
 	cd '$(ROOT)' && KO_DOCKER_REPO='$(PROVIDER_IMAGE)' $(KO) build --bare --local --platform 'linux/$(ARCH)' --tags '$(IMAGE_TAG)' ./cmd/controller

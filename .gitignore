@@ -32,6 +32,7 @@ go.work.sum
 *.kubeconfig
 
 # Build artifacts (helm packages, rendered manifests)
+charts/*/charts/
 _artifacts/
 docs/site/.vite/
 docs/site/node_modules/

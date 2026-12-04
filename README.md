@@ -21,7 +21,7 @@ Install the CRDs and the Karpenter provider for Oxide from their GHCR OCI charts
 
 ```console
 helm upgrade --install karpenter-crds \
-  oci://ghcr.io/oxidecomputer/helm-charts/karpenter-oxide-crd
+  oci://ghcr.io/oxidecomputer/helm-charts/karpenter-provider-oxide-crds
 ```
 
 ```console

@@ -1,2 +1,6 @@
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
 # -- Additional annotations for the custom resource definitions.
 additionalAnnotations: {}

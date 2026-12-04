@@ -2,12 +2,29 @@
 nameOverride: ""
 # -- Overrides the chart's computed fullname.
 fullnameOverride: ""
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
 # -- Additional labels to add into metadata.
 additionalLabels: {}
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
 # -- Additional annotations to add into metadata.
 additionalAnnotations: {}
+# @schema
+# type: string
+# enum: [Always, IfNotPresent, Never]
+# @schema
 # -- Image pull policy for Docker images.
 imagePullPolicy: IfNotPresent
+# @schema
+# type: array
+# items:
+#   type: object
+# @schema
 # -- Image pull secrets for Docker images.
 imagePullSecrets: []
 serviceAccount:
@@ -15,6 +32,10 @@ serviceAccount:
   create: true
   # -- The name of the ServiceAccount to use.
   name: ""
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # @schema
   # -- Additional annotations for the ServiceAccount.
   annotations: {}
 rbac:
@@ -24,6 +45,11 @@ kubeconfig:
   # -- Secret holding a kubeconfig (key `value`) for the cluster to manage, when the
   # controller runs outside it.
   secretName: ""
+# @schema
+# type: array
+# items:
+#   type: object
+# @schema
 # -- Specifies additional rules for the core ClusterRole.
 additionalClusterRoleRules: []
 # -- Bootstrap provider configuration.
@@ -39,41 +65,90 @@ bootstrap:
 serviceMonitor:
   # -- Specifies whether a ServiceMonitor should be created.
   enabled: false
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # @schema
   # -- Additional labels for the ServiceMonitor.
   additionalLabels: {}
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # @schema
   # -- Endpoint configuration for the ServiceMonitor.
   endpointConfig: {}
 # -- Number of replicas.
 replicas: 1
 # -- The number of old ReplicaSets to retain to allow rollback.
 revisionHistoryLimit: 10
+# @schema
+# type: object
+# additionalProperties: true
+# properties: {}
+# @schema
 # -- Strategy for updating the pod.
 strategy:
   rollingUpdate:
     maxUnavailable: 1
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
 # -- Additional labels for the pod.
 podLabels: {}
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
 # -- Additional annotations for the pod.
 podAnnotations: {}
+# @schema
+# type: object
+# additionalProperties: true
+# properties: {}
+# @schema
 podDisruptionBudget:
   name: karpenter
   maxUnavailable: 1
+# @schema
+# type: object
+# additionalProperties: true
+# properties: {}
+# @schema
 # -- SecurityContext for the pod.
 podSecurityContext:
   fsGroup: 65536
 # -- PriorityClass name for the pod.
 priorityClassName: system-cluster-critical
+# @schema
+# type: [integer, "null"]
+# minimum: 0
+# @schema
 # -- Override the default termination grace period for the pod.
 terminationGracePeriodSeconds:
 # -- Bind the pod to the host network.
 hostNetwork: false
 # -- Configure the DNS Policy for the pod.
 dnsPolicy: Default
+# @schema
+# type: object
+# additionalProperties: true
+# @schema
 # -- Configure DNS Config for the pod.
 dnsConfig: {}
+# @schema
+# type: object
+# additionalProperties: true
+# properties: {}
+# @schema
 # -- Node selectors to schedule the pod to nodes with labels.
 nodeSelector:
   kubernetes.io/os: linux
+# @schema
+# type: object
+# additionalProperties: true
+# properties: {}
+# @schema
 # -- Affinity rules for scheduling the pod.
 affinity:
   nodeAffinity:
@@ -85,12 +160,27 @@ affinity:
   podAntiAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
       - topologyKey: "kubernetes.io/hostname"
+# @schema
+# type: array
+# items:
+#   type: object
+# @schema
 # -- Topology spread constraints for the pod.
 topologySpreadConstraints: []
+# @schema
+# type: array
+# items:
+#   type: object
+# @schema
 # -- Tolerations to allow the pod to be scheduled to nodes with taints.
 tolerations:
   - key: CriticalAddonsOnly
     operator: Exists
+# @schema
+# type: array
+# items:
+#   type: object
+# @schema
 # -- Additional volumes for the pod.
 extraVolumes: []
 controller:
@@ -99,13 +189,36 @@ controller:
     repository: ghcr.io/oxidecomputer/karpenter-provider-oxide
     # -- Tag of the controller image.
     tag: ""
+    # @schema
+    # type: string
+    # pattern: ^$|^sha256:[a-f0-9]{64}$
+    # @schema
     # -- SHA256 digest of the controller image.
     digest: ""
+  # @schema
+  # type: array
+  # items:
+  #   type: object
+  # @schema
   # -- Additional environment variables for the controller pod.
   env: []
+  # @schema
+  # type: array
+  # items:
+  #   type: object
+  # @schema
   envFrom: []
+  # @schema
+  # type: object
+  # additionalProperties: true
+  # @schema
   # -- Resources for the controller pod.
   resources: {}
+  # @schema
+  # type: array
+  # items:
+  #   type: object
+  # @schema
   # -- Additional volumeMounts for the controller pod.
   extraVolumeMounts: []
   metrics:
@@ -127,6 +240,10 @@ settings:
     clusterID: ""
   # -- Instance type catalog generation.
   instanceTypes:
+    # @schema
+    # type: integer
+    # minimum: 1
+    # @schema
     # -- Percentage increase between successive CPU and memory values in the generated catalog.
     incrementPercent: 10
   # -- Sled inventory configuration.

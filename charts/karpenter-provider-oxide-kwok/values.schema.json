@@ -1,37 +1,610 @@
 {
-  "$schema": "https://json-schema.org/draft-07/schema#",
-  "type": "object",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
   "properties": {
     "bridge": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "replicas": {"type": "integer", "minimum": 1},
-        "concurrency": {"type": "integer", "minimum": 1},
-        "pollInterval": {"type": "string", "pattern": "^[1-9][0-9]*(ms|s|m|h)$"},
-        "staleAfter": {"type": "string", "pattern": "^[1-9][0-9]*(ms|s|m|h)$"},
-        "apiTimeout": {"type": "string", "pattern": "^[1-9][0-9]*(ms|s|m|h)$"},
-        "removeStartupTaints": {
-          "type": "array",
-          "items": {"type": "string", "pattern": "^.+:(NoSchedule|NoExecute|PreferNoSchedule)$"},
-          "uniqueItems": true
+        "apiTimeout": {
+          "pattern": "^[1-9][0-9]*(ms|s|m|h)$",
+          "type": "string"
+        },
+        "concurrency": {
+          "minimum": 1,
+          "type": "integer"
         },
         "image": {
-          "type": "object",
+          "additionalProperties": false,
           "properties": {
-            "repository": {"type": "string", "minLength": 1},
-            "tag": {"type": "string"},
-            "digest": {"type": "string", "pattern": "^$|^sha256:[a-f0-9]{64}$"},
-            "pullPolicy": {"enum": ["Always", "IfNotPresent", "Never"]}
-          }
+            "digest": {
+              "pattern": "^$|^sha256:[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "pullPolicy": {
+              "enum": [
+                "Always",
+                "IfNotPresent",
+                "Never"
+              ],
+              "type": "string"
+            },
+            "repository": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "tag": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "pollInterval": {
+          "pattern": "^[1-9][0-9]*(ms|s|m|h)$",
+          "type": "string"
+        },
+        "removeStartupTaints": {
+          "items": {
+            "pattern": "^.+:(NoSchedule|NoExecute|PreferNoSchedule)$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "replicas": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "resources": {
+          "additionalProperties": true,
+          "required": [],
+          "type": "object"
+        },
+        "staleAfter": {
+          "pattern": "^[1-9][0-9]*(ms|s|m|h)$",
+          "type": "string"
         }
-      }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "global": {
+      "description": "Global values are values that can be accessed from any chart or subchart by exactly the same name.",
+      "required": [],
+      "type": "object"
+    },
+    "imagePullSecrets": {
+      "items": {
+        "required": [],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "karpenter-provider-oxide-crds": {
+      "additionalProperties": false,
+      "description": "A Helm chart for the Karpenter Oxide provider Custom Resource Definitions (CRDs).",
+      "properties": {
+        "additionalAnnotations": {
+          "additionalProperties": true,
+          "description": "Additional annotations for the custom resource definitions.",
+          "required": [],
+          "type": "object"
+        },
+        "global": {
+          "description": "Global values are values that can be accessed from any chart or subchart by exactly the same name.",
+          "required": [],
+          "type": "object"
+        }
+      },
+      "required": [],
+      "title": "karpenter-provider-oxide-crds",
+      "type": "object"
     },
     "kwok": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "image": {"type": "string", "minLength": 1},
-        "imagePullPolicy": {"enum": ["Always", "IfNotPresent", "Never"]}
-      }
+        "image": {
+          "description": "Configuration and stages are pinned to this release and vendored in files/.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "imagePullPolicy": {
+          "enum": [
+            "Always",
+            "IfNotPresent",
+            "Never"
+          ],
+          "type": "string"
+        },
+        "resources": {
+          "additionalProperties": true,
+          "required": [],
+          "type": "object"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "nodeSelector": {
+      "additionalProperties": true,
+      "required": [],
+      "type": "object"
+    },
+    "podAnnotations": {
+      "additionalProperties": true,
+      "required": [],
+      "type": "object"
+    },
+    "provider": {
+      "additionalProperties": false,
+      "description": "A Helm chart for the Karpenter Oxide provider controller.",
+      "properties": {
+        "additionalAnnotations": {
+          "additionalProperties": true,
+          "description": "Additional annotations to add into metadata.",
+          "required": [],
+          "type": "object"
+        },
+        "additionalClusterRoleRules": {
+          "description": "Specifies additional rules for the core ClusterRole.",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "additionalLabels": {
+          "additionalProperties": true,
+          "description": "Additional labels to add into metadata.",
+          "required": [],
+          "type": "object"
+        },
+        "affinity": {
+          "additionalProperties": true,
+          "description": "Affinity rules for scheduling the pod.",
+          "required": [],
+          "type": "object"
+        },
+        "bootstrap": {
+          "additionalProperties": false,
+          "description": "Bootstrap provider configuration.\nWhich bootstrap providers this install may operate. The provider itself is detected from\nthe cluster; these only gate its RBAC.",
+          "properties": {
+            "kubeadm": {
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "description": "Enable RBAC for the kubeadm bootstrap provider.",
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "rke2": {
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "description": "Enable RBAC for the RKE2 bootstrap provider.",
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "controller": {
+          "additionalProperties": false,
+          "properties": {
+            "env": {
+              "description": "Additional environment variables for the controller pod.",
+              "items": {
+                "required": [],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "envFrom": {
+              "items": {
+                "required": [],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "extraVolumeMounts": {
+              "description": "Additional volumeMounts for the controller pod.",
+              "items": {
+                "required": [],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "healthProbe": {
+              "additionalProperties": false,
+              "properties": {
+                "port": {
+                  "description": "The container port to use for http health probe.",
+                  "type": "integer"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "image": {
+              "additionalProperties": false,
+              "properties": {
+                "digest": {
+                  "description": "SHA256 digest of the controller image.",
+                  "pattern": "^$|^sha256:[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "repository": {
+                  "description": "Repository path to the controller image.",
+                  "type": "string"
+                },
+                "tag": {
+                  "description": "Tag of the controller image.",
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "metrics": {
+              "additionalProperties": false,
+              "properties": {
+                "port": {
+                  "description": "The container port to use for metrics.",
+                  "type": "integer"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "resources": {
+              "additionalProperties": true,
+              "description": "Resources for the controller pod.",
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "dnsConfig": {
+          "additionalProperties": true,
+          "description": "Configure DNS Config for the pod.",
+          "required": [],
+          "type": "object"
+        },
+        "dnsPolicy": {
+          "description": "Configure the DNS Policy for the pod.",
+          "type": "string"
+        },
+        "extraVolumes": {
+          "description": "Additional volumes for the pod.",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "fullnameOverride": {
+          "description": "Overrides the chart's computed fullname.",
+          "type": "string"
+        },
+        "global": {
+          "description": "Global values are values that can be accessed from any chart or subchart by exactly the same name.",
+          "required": [],
+          "type": "object"
+        },
+        "hostNetwork": {
+          "description": "Bind the pod to the host network.",
+          "type": "boolean"
+        },
+        "imagePullPolicy": {
+          "description": "Image pull policy for Docker images.",
+          "enum": [
+            "Always",
+            "IfNotPresent",
+            "Never"
+          ],
+          "type": "string"
+        },
+        "imagePullSecrets": {
+          "description": "Image pull secrets for Docker images.",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "kubeconfig": {
+          "additionalProperties": false,
+          "properties": {
+            "secretName": {
+              "description": "Secret holding a kubeconfig (key `value`) for the cluster to manage, when the\ncontroller runs outside it.",
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "logLevel": {
+          "description": "Global log level, defaults to 'info'.",
+          "type": "string"
+        },
+        "nameOverride": {
+          "description": "Overrides the chart's name.",
+          "type": "string"
+        },
+        "nodeSelector": {
+          "additionalProperties": true,
+          "description": "Node selectors to schedule the pod to nodes with labels.",
+          "required": [],
+          "type": "object"
+        },
+        "podAnnotations": {
+          "additionalProperties": true,
+          "description": "Additional annotations for the pod.",
+          "required": [],
+          "type": "object"
+        },
+        "podDisruptionBudget": {
+          "additionalProperties": true,
+          "required": [],
+          "type": "object"
+        },
+        "podLabels": {
+          "additionalProperties": true,
+          "description": "Additional labels for the pod.",
+          "required": [],
+          "type": "object"
+        },
+        "podSecurityContext": {
+          "additionalProperties": true,
+          "description": "SecurityContext for the pod.",
+          "required": [],
+          "type": "object"
+        },
+        "priorityClassName": {
+          "description": "PriorityClass name for the pod.",
+          "type": "string"
+        },
+        "rbac": {
+          "additionalProperties": false,
+          "properties": {
+            "create": {
+              "description": "Specifies if the ServiceAccount's roles and bindings should be created.",
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "replicas": {
+          "description": "Number of replicas.",
+          "type": "integer"
+        },
+        "revisionHistoryLimit": {
+          "description": "The number of old ReplicaSets to retain to allow rollback.",
+          "type": "integer"
+        },
+        "serviceAccount": {
+          "additionalProperties": false,
+          "properties": {
+            "annotations": {
+              "additionalProperties": true,
+              "description": "Additional annotations for the ServiceAccount.",
+              "required": [],
+              "type": "object"
+            },
+            "create": {
+              "description": "Specifies if a ServiceAccount should be created.",
+              "type": "boolean"
+            },
+            "name": {
+              "description": "The name of the ServiceAccount to use.",
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "serviceMonitor": {
+          "additionalProperties": false,
+          "properties": {
+            "additionalLabels": {
+              "additionalProperties": true,
+              "description": "Additional labels for the ServiceMonitor.",
+              "required": [],
+              "type": "object"
+            },
+            "enabled": {
+              "description": "Specifies whether a ServiceMonitor should be created.",
+              "type": "boolean"
+            },
+            "endpointConfig": {
+              "additionalProperties": true,
+              "description": "Endpoint configuration for the ServiceMonitor.",
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "settings": {
+          "additionalProperties": false,
+          "description": "Global settings to configure Karpenter.",
+          "properties": {
+            "batchIdleDuration": {
+              "description": "The maximum amount of time with no new pending pods that if exceeded ends the current batching window.",
+              "type": "string"
+            },
+            "batchMaxDuration": {
+              "description": "The maximum length of a batch window.",
+              "type": "string"
+            },
+            "featureGates": {
+              "additionalProperties": false,
+              "description": "Feature gate configuration values.",
+              "properties": {
+                "nodeOverlay": {
+                  "description": "nodeOverlay is ALPHA and is disabled by default.",
+                  "type": "boolean"
+                },
+                "nodeRepair": {
+                  "description": "nodeRepair is ALPHA and is disabled by default.",
+                  "type": "boolean"
+                },
+                "staticCapacity": {
+                  "description": "staticCapacity is ALPHA and is disabled by default.",
+                  "type": "boolean"
+                },
+                "terminateFirstRepair": {
+                  "description": "terminateFirstRepair terminates an unhealthy node before its replacement is ready when the replacement can't launch first. Requires nodeRepair.",
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "instanceTypes": {
+              "additionalProperties": false,
+              "description": "Instance type catalog generation.",
+              "properties": {
+                "incrementPercent": {
+                  "description": "Percentage increase between successive CPU and memory values in the generated catalog.",
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "inventory": {
+              "additionalProperties": false,
+              "description": "Sled inventory configuration.",
+              "properties": {
+                "enabled": {
+                  "description": "Enable the sled inventory controllers.",
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "minValuesPolicy": {
+              "description": "How the Karpenter scheduler treats min values.",
+              "type": "string"
+            },
+            "nodeAttestor": {
+              "additionalProperties": false,
+              "description": "Node attestation configuration. EXPERIMENTAL and disabled by default.",
+              "properties": {
+                "url": {
+                  "description": "EXPERIMENTAL: URL of the cluster's oxide-node-attestor. Set, kubeadm nodes attest\nto it for the credential they join with rather than carry a bootstrap token, and\ntheir image must provide `oxide-node-join`.",
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "nodeRepair": {
+              "additionalProperties": false,
+              "description": "Node repair configuration.",
+              "properties": {
+                "tolerationDuration": {
+                  "description": "How long a node may stay NotReady before it is rebooted. Defaults to 30m.",
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "oxide": {
+              "additionalProperties": false,
+              "description": "Oxide API configuration.",
+              "properties": {
+                "clusterID": {
+                  "description": "Identity this cluster records on every Oxide resource it creates.",
+                  "type": "string"
+                },
+                "secretName": {
+                  "description": "Secret in the release namespace holding `oxide-host`, `oxide-token` and\n`oxide-project`. Defaults to the release's full name.",
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "preferencePolicy": {
+              "description": "How the Karpenter scheduler should treat preferences.",
+              "type": "string"
+            },
+            "reaper": {
+              "additionalProperties": false,
+              "description": "Reaper configuration.",
+              "properties": {
+                "quarantine": {
+                  "description": "How long an unowned Oxide resource is left alone before it is deleted. Defaults to 5m.",
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "strategy": {
+          "additionalProperties": true,
+          "description": "Strategy for updating the pod.",
+          "required": [],
+          "type": "object"
+        },
+        "terminationGracePeriodSeconds": {
+          "description": "Override the default termination grace period for the pod.",
+          "minimum": 0,
+          "required": [],
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tolerations": {
+          "description": "Tolerations to allow the pod to be scheduled to nodes with taints.",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "topologySpreadConstraints": {
+          "description": "Topology spread constraints for the pod.",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [],
+      "title": "karpenter-provider-oxide",
+      "type": "object"
+    },
+    "tolerations": {
+      "items": {
+        "required": [],
+        "type": "object"
+      },
+      "type": "array"
     }
-  }
+  },
+  "required": [],
+  "type": "object"
 }

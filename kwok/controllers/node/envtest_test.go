@@ -297,8 +297,13 @@ func renderedKWOKConfig(t *testing.T, ctx context.Context, k client.Client) stri
 	if err != nil {
 		t.Fatal("Helm is required when KWOK_BINARY is set")
 	}
+	chart := "../../../charts/karpenter-provider-oxide-kwok"
+	if out, err := exec.Command(helm, "dependency", "build", "--skip-refresh", chart).
+		CombinedOutput(); err != nil {
+		t.Fatalf("dependency build: %v: %s", err, out)
+	}
 	rendered, err := exec.Command(helm,
-		"template", "test", "../../../charts/karpenter-provider-oxide-kwok",
+		"template", "test", chart,
 		"--namespace", "default",
 	).
 		CombinedOutput()
