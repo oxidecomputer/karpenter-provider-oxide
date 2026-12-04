@@ -2,11 +2,6 @@
 # Oxide settings are shared with the bridge; credentials only come from an existing Secret.
 provider:
   replicas: 1
-  bootstrap:
-    kubeadm:
-      enabled: true
-    rke2:
-      enabled: false
   settings:
     oxide:
       secretName: oxide-credentials

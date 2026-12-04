@@ -165,36 +165,6 @@
           "required": [],
           "type": "object"
         },
-        "bootstrap": {
-          "additionalProperties": false,
-          "description": "Bootstrap provider configuration.\nWhich bootstrap providers this install may operate. The provider itself is detected from\nthe cluster; these only gate its RBAC.",
-          "properties": {
-            "kubeadm": {
-              "additionalProperties": false,
-              "properties": {
-                "enabled": {
-                  "description": "Enable RBAC for the kubeadm bootstrap provider.",
-                  "type": "boolean"
-                }
-              },
-              "required": [],
-              "type": "object"
-            },
-            "rke2": {
-              "additionalProperties": false,
-              "properties": {
-                "enabled": {
-                  "description": "Enable RBAC for the RKE2 bootstrap provider.",
-                  "type": "boolean"
-                }
-              },
-              "required": [],
-              "type": "object"
-            }
-          },
-          "required": [],
-          "type": "object"
-        },
         "controller": {
           "additionalProperties": false,
           "properties": {

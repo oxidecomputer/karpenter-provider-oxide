@@ -93,7 +93,6 @@ rules:
     resources: ["configmaps"]
     resourceNames: ["kubeadm-config"]
     verbs: ["get"]
-{{- if .Values.bootstrap.kubeadm.enabled }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -111,8 +110,6 @@ rules:
     resources: ["configmaps"]
     resourceNames: ["cluster-info"]
     verbs: ["get"]
-{{- end }}
-{{- if or .Values.bootstrap.kubeadm.enabled .Values.bootstrap.rke2.enabled }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -130,5 +127,4 @@ rules:
   - apiGroups: [""]
     resources: ["secrets"]
     verbs: ["create"]
-{{- end }}
 {{- end }}

@@ -52,16 +52,6 @@ kubeconfig:
 # @schema
 # -- Specifies additional rules for the core ClusterRole.
 additionalClusterRoleRules: []
-# -- Bootstrap provider configuration.
-# Which bootstrap providers this install may operate. The provider itself is detected from
-# the cluster; these only gate its RBAC.
-bootstrap:
-  rke2:
-    # -- Enable RBAC for the RKE2 bootstrap provider.
-    enabled: true
-  kubeadm:
-    # -- Enable RBAC for the kubeadm bootstrap provider.
-    enabled: false
 serviceMonitor:
   # -- Specifies whether a ServiceMonitor should be created.
   enabled: false

@@ -240,7 +240,6 @@ HELM_OPTS ?= --set controller.resources.requests.cpu=1 \
 			--set settings.featureGates.nodeRepair=true \
 			--set settings.featureGates.nodeOverlay=true \
 			--set settings.featureGates.staticCapacity=true \
-			--set bootstrap.kubeadm.enabled=true \
 			--set settings.preferencePolicy=Ignore \
 			--set logLevel=debug \
 			--create-namespace

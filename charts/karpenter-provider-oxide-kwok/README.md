@@ -41,8 +41,6 @@ Production Oxide Karpenter with a synthetic kubelet bridge and pinned KWOK.
 | provider.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchExpressions[1].key | string | `"karpenter.sh/nodepool"` |  |
 | provider.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchExpressions[1].operator | string | `"DoesNotExist"` |  |
 | provider.affinity.podAntiAffinity | object | `{}` |  |
-| provider.bootstrap.kubeadm.enabled | bool | `true` |  |
-| provider.bootstrap.rke2.enabled | bool | `false` |  |
 | provider.controller.resources.limits.memory | string | `"1Gi"` |  |
 | provider.controller.resources.requests.cpu | string | `"250m"` |  |
 | provider.controller.resources.requests.memory | string | `"512Mi"` |  |
