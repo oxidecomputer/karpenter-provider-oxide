@@ -23,7 +23,8 @@ LDFLAGS ?= -ldflags=-X=sigs.k8s.io/karpenter/pkg/operator.Version=$(VERSION)
 GOFLAGS += $(LDFLAGS)
 WITH_GOFLAGS = GOFLAGS="$(GOFLAGS)"
 
-KARPENTER_CORE_DIR = $(shell go list -m -f '{{ .Dir }}' sigs.k8s.io/karpenter)
+# go list prints no directory for a module that is not in the module cache yet.
+KARPENTER_CORE_DIR = $(shell go mod download sigs.k8s.io/karpenter && go list -m -f '{{ .Dir }}' sigs.k8s.io/karpenter)
 
 GOARCH ?= $(shell go env GOARCH)
 BINARY_FILENAME = karpenter-oxide-$(GOARCH)
