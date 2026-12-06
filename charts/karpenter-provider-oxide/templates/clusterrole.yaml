@@ -45,6 +45,14 @@ rules:
     resources: ["nodes/status"]
     verbs: ["patch", "update"]
   {{- end }}
+  {{- if .Values.settings.featureGates.capacityBuffer }}
+  - apiGroups: ["autoscaling.x-k8s.io"]
+    resources: ["capacitybuffers", "capacitybuffers/status"]
+    verbs: ["get", "list", "watch", "update", "patch"]
+  - apiGroups: [""]
+    resources: ["podtemplates"]
+    verbs: ["get", "list", "watch"]
+  {{- end }}
   - apiGroups: [""]
     resources: ["pods/eviction"]
     verbs: ["create"]

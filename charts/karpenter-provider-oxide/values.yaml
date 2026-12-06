@@ -272,3 +272,5 @@ settings:
     staticCapacity: false
     # -- nodeOverlay is ALPHA and is disabled by default.
     nodeOverlay: false
+    # -- capacityBuffer is ALPHA and is disabled by default.
+    capacityBuffer: false

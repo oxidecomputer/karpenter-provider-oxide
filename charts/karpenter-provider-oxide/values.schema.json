@@ -285,6 +285,10 @@
           "additionalProperties": false,
           "description": "Feature gate configuration values.",
           "properties": {
+            "capacityBuffer": {
+              "description": "capacityBuffer is ALPHA and is disabled by default.",
+              "type": "boolean"
+            },
             "nodeOverlay": {
               "description": "nodeOverlay is ALPHA and is disabled by default.",
               "type": "boolean"

@@ -74,10 +74,11 @@ The CRDs live in the separate `karpenter-provider-oxide-crds` chart and must be 
 | serviceMonitor.additionalLabels | object | `{}` | Additional labels for the ServiceMonitor. |
 | serviceMonitor.enabled | bool | `false` | Specifies whether a ServiceMonitor should be created. |
 | serviceMonitor.endpointConfig | object | `{}` | Endpoint configuration for the ServiceMonitor. |
-| settings | object | `{"batchIdleDuration":"1s","batchMaxDuration":"10s","featureGates":{"nodeOverlay":false,"nodeRepair":false,"staticCapacity":false,"terminateFirstRepair":false},"instanceTypes":{"incrementPercent":10},"inventory":{"enabled":false},"minValuesPolicy":"Strict","nodeAttestor":{"url":""},"nodeRepair":{"tolerationDuration":""},"oxide":{"clusterID":"","secretName":""},"preferencePolicy":"Respect","reaper":{"quarantine":""}}` | Global settings to configure Karpenter. |
+| settings | object | `{"batchIdleDuration":"1s","batchMaxDuration":"10s","featureGates":{"capacityBuffer":false,"nodeOverlay":false,"nodeRepair":false,"staticCapacity":false,"terminateFirstRepair":false},"instanceTypes":{"incrementPercent":10},"inventory":{"enabled":false},"minValuesPolicy":"Strict","nodeAttestor":{"url":""},"nodeRepair":{"tolerationDuration":""},"oxide":{"clusterID":"","secretName":""},"preferencePolicy":"Respect","reaper":{"quarantine":""}}` | Global settings to configure Karpenter. |
 | settings.batchIdleDuration | string | `"1s"` | The maximum amount of time with no new pending pods that if exceeded ends the current batching window. |
 | settings.batchMaxDuration | string | `"10s"` | The maximum length of a batch window. |
-| settings.featureGates | object | `{"nodeOverlay":false,"nodeRepair":false,"staticCapacity":false,"terminateFirstRepair":false}` | Feature gate configuration values. |
+| settings.featureGates | object | `{"capacityBuffer":false,"nodeOverlay":false,"nodeRepair":false,"staticCapacity":false,"terminateFirstRepair":false}` | Feature gate configuration values. |
+| settings.featureGates.capacityBuffer | bool | `false` | capacityBuffer is ALPHA and is disabled by default. |
 | settings.featureGates.nodeOverlay | bool | `false` | nodeOverlay is ALPHA and is disabled by default. |
 | settings.featureGates.nodeRepair | bool | `false` | nodeRepair is ALPHA and is disabled by default. |
 | settings.featureGates.staticCapacity | bool | `false` | staticCapacity is ALPHA and is disabled by default. |
