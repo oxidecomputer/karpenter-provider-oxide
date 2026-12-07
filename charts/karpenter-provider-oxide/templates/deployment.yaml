@@ -182,7 +182,8 @@ spec:
               path: /healthz
               port: http
           readinessProbe:
-            initialDelaySeconds: 5
+            # The kubelet's first probe after an initial delay waits for the next period.
+            periodSeconds: 2
             timeoutSeconds: 30
             httpGet:
               path: /readyz
